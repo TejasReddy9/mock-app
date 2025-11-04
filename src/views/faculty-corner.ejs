@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Faculty Corner</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h1>Faculty Corner</h1>
+        <section class="grid grid-3">
+            <% if (facultyProjects && facultyProjects.length) { %>
+                <% facultyProjects.forEach(function(fp) { %>
+                    <article class="card">
+                        <h2 class="card-title">
+                            <%= fp.projectName || 'Untitled' %>
+                        </h2>
+                        <p class="meta"><strong>Faculty:</strong>
+                            <%= fp.facultyName || '—' %>
+                        </p>
+                        <p class="meta"><strong>University:</strong>
+                            <%= fp.university || '—' %>
+                        </p>
+                        <p class="desc">
+                            <%= fp.projectDescription || '' %>
+                        </p>
+                    </article>
+                    <% }); %>
+                        <% } else { %>
+                            <div class="empty">No faculty projects available.</div>
+                            <% } %>
+        </section>
+    </main>
+</body>
+
+</html>

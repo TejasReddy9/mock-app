@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Top Teams</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h1>Top Teams</h1>
+        <section class="grid grid-4">
+            <% if (topTeams && topTeams.length) { %>
+                <% topTeams.forEach(function(team) { %>
+                    <article class="card">
+                        <h2 class="card-title">
+                            <%= team.projectName || 'Untitled' %>
+                        </h2>
+                        <p class="meta"><strong>University:</strong>
+                            <%= team.university || '—' %>
+                        </p>
+                        <p class="desc">
+                            <%= team.projectDescription || '' %>
+                        </p>
+                        <% if (team.projectMembers && team.projectMembers.length) { %>
+                            <p class="members"><strong>Members:</strong>
+                                <%= team.projectMembers.join(', ') %></p>
+              <% } %>
+            </article>
+          <% }); %>
+        <% } else { %>
+          <div class="empty">No teams available.</div>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>

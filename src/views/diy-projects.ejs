@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DIY Projects</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <style>
+        /* small local tweak to ensure tabs wrap nicely on small screens */
+        .tabs {
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>DIY Projects</h1>
+
+        <% var items=diyProjects || []; %>
+            <% if (typeof researchAreas==='undefined' || !researchAreas) { %>
+                <% var researchAreas=[]; %>
+                    <% for (var i=0; i < items.length; i++) { %>
+                        <% var a=items[i].researchArea || 'Unspecified' ; %>
+                            <% if (researchAreas.indexOf(a)===-1) researchAreas.push(a); %>
+                                <% } %>
+                                    <% } %>
+
+
+                                        <nav class="tabs" aria-label="Research areas">
+                                            <button class="tab active" data-area="all">All</button>
+                                            <% researchAreas.forEach(function(area) { %>
+                                                <button class="tab" data-area="<%= area %>">
+                                                    <%= area %>
+                                                </button>
+                                                <% }); %>
+                                        </nav>
+
+                                        <section id="projects-grid">
+                                            <% if (items.length) { %>
+                                                <% for (var k=0; k < items.length; k++) { %>
+                                                    <% var p=items[k]; %>
+                                                        <article class="card"
+                                                            data-area="<%= p.researchArea || 'Unspecified' %>">
+                                                            <h2 class="card-title">
+                                                                <%= p.projectName || 'Untitled Project' %>
+                                                            </h2>
+                                                            <p class="desc">
+                                                                <%= p.projectDescription || '' %>
+
+                                                            </p>
+                                                        </article>
+                                                        <% } %>
+                                                            <% } else { %>
+                                                                <div class="empty">No DIY projects available.</div>
+                                                                <% } %>
+                                        </section>
+
+                                        <script>
+                                            (function () {
+                                                var tabs = document.querySelectorAll('.tab');
+                                                var cards = document.querySelectorAll('#projects-grid .card');
+
+                                                function setActiveTab(clicked) {
+                                                    tabs.forEach(function (t) { t.classList.remove('active'); });
+                                                    clicked.classList.add('active');
+                                                }
+
+                                                function filterByArea(area) {
+                                                    var aLower = (area || '').toString().toLowerCase();
+                                                    cards.forEach(function (card) {
+                                                        var cArea = (card.dataset && card.dataset.area) ? card.dataset.area.toString().toLowerCase() : '';
+                                                        var show = aLower === 'all' || cArea === aLower;
+                                                        card.classList.toggle('hidden', !show);
+                                                    });
+                                                }
+
+                                                tabs.forEach(function (tab) {
+                                                    tab.addEventListener('click', function () {
+                                                        var area = this.dataset.area;
+                                                        setActiveTab(this);
+                                                        filterByArea(area);
+                                                        try { history.replaceState(null, '', '#tab-' + (area || '').replace(/\s+/g, '-')); } catch (e) { }
+                                                    });
+                                                });
+
+                                                window.addEventListener('DOMContentLoaded', function () {
+                                                    var hash = (window.location.hash || '').replace('#tab-', '');
+                                                    if (hash) {
+                                                        var area = hash.replace(/-/g, ' ');
+                                                        var match = Array.from(tabs).find(function (t) { return (t.dataset.area || '').toLowerCase() === area.toLowerCase(); });
+                                                        if (match) { match.click(); return; }
+                                                    }
+                                                    // default: ensure initial filter shows all
+                                                    filterByArea('all');
+                                                });
+                                            })();
+                                        </script>
+
+    </main>
+</body>
+
+</html>
