@@ -58,6 +58,19 @@ npm install
 
 ---
 
+### Create .env file with environment variables inside src
+
+```
+PORT=3023
+MONGO_URI=mongodb+srv://<user>:<password>@cluster0.kmzdxwf.mongodb.net/mock-demo?appName=Cluster0
+NODE_ENV=development
+MONGO_USER=XXXXX
+MONGO_PWD=XXXXX
+HOST=localhost
+```
+
+---
+
 ### Create a .env file in project root
 
 ```
