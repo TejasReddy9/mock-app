@@ -71,16 +71,6 @@ HOST=localhost
 
 ---
 
-### Create a .env file in project root
-
-```
-PORT=3023
-MONGO_URI=mongodb+srv://<user>:<password>@cluster0.mongodb.net/mockdb
-NODE_ENV=development
-```
-
----
-
 ### Load environment variables in app.js
 
 ```
